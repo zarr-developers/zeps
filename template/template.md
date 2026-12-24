@@ -1,6 +1,6 @@
 ---
 description: Template and instructions for proposing a new ZEP
-redirect_from: /template/
+redirect_from: /template/ # only for this page, remove it from your ZEP
 ---
 
 # ZEP — Template and Instructions

@@ -28,8 +28,8 @@ export async function writeRedirects({ outDir, site }: SiteConfig) {
   const pages = await createContentLoader('**/*.md').load()
   for (const { url, frontmatter } of pages) {
     for (const from of [frontmatter.redirect_from ?? []].flat() as string[]) {
-      // Like VitePress's own pages: /a/ → a/index.html, /a/b → a/b.html.
-      const file = path.join(outDir, from.endsWith('/') ? `${from}index.html` : `${from}.html`)
+      // Like VitePress's own pages: /a/ → a/index.html, /a/b or /a/b.html → a/b.html.
+      const file = path.join(outDir, from.endsWith('/') ? `${from}index.html` : `${from.replace(/\.html$/, '')}.html`)
       if (existsSync(file)) throw new Error(`redirect_from ${from} in ${url} collides with an existing page`)
       await mkdir(path.dirname(file), { recursive: true })
       await writeFile(file, html(site.base.replace(/\/$/, '') + url))

@@ -27,6 +27,7 @@ export function listZeps(status: Status): Zep[] {
       const name = file.replace(/\.md$/, '')
       const number = Number(name.slice(3))
       const src = readFileSync(path.join(root, status, file), 'utf8')
+        .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '') // front matter
       // "# ZEP 2 - Sharding codec" → "Sharding codec"
       const heading = src.match(/^#\s+(.+)$/m)?.[1].trim() ?? name
       return {
