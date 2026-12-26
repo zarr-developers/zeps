@@ -11,6 +11,7 @@ build:
   jobs:
     install:
       - npm ci
+      - npm run specs:fetch
     build:
       html:
         - npm run docs:build

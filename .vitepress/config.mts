@@ -2,6 +2,7 @@ import { defineConfig } from 'vitepress'
 import { zarrConfig } from '@zarr-developers/vitepress-theme/config'
 import { writeRedirects } from './redirects'
 import { zepsSidebar } from './sidebar'
+import { specRewrites, specSrcExclude } from './zeps'
 
 // GitHub Pages serves the site under zarr.dev/zeps/. Read the Docs serves the
 // pull request previews under a path of its own, and without clean URLs.
@@ -17,7 +18,9 @@ export default defineConfig({
   }),
   base,
   cleanUrls: !rtdUrl,
-  srcExclude: ['README.md'],
+  // The specification ZEPs come from a checkout of zarr-specs; see zeps.ts.
+  srcExclude: ['README.md', ...specSrcExclude()],
+  rewrites: specRewrites(),
   markdown: {
     // Same heading anchors as on GitHub and the former Jekyll site, so that
     // existing deep links keep working.
@@ -44,6 +47,15 @@ export default defineConfig({
   themeConfig: {
     siteTitle: 'Zarr ZEPs',
     sidebar: zepsSidebar(),
+    editLink: {
+      // Serialized to the browser, so it cannot use imports. Specification ZEPs
+      // are edited in zarr-specs (see SPECS_DIR in zeps.ts).
+      pattern: ({ filePath }) =>
+        filePath.startsWith('_zarr-specs/')
+          ? `https://github.com/zarr-developers/zarr-specs/edit/main/${filePath.slice('_zarr-specs/'.length)}`
+          : `https://github.com/zarr-developers/zeps/edit/main/${filePath}`,
+      text: 'Edit this page on GitHub',
+    },
     footer: {
       message:
         'ZEPs are released under <a href="https://github.com/zarr-developers/zeps/blob/main/LICENSE">CC0 1.0</a>.',

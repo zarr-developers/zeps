@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "specs:fetch": "node .vitepress/fetch-specs.mjs",
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build",
     "docs:preview": "vitepress preview"
