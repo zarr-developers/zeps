@@ -1,41 +1,22 @@
-import type { HeadConfig } from 'vitepress'
 import { defineConfig } from 'vitepress'
 import { zarrConfig } from '@zarr-developers/vitepress-theme/config'
 import { writeRedirects } from './redirects'
 import { zepsSidebar } from './sidebar'
-
-const url = 'https://zarr.dev/zeps/'
 
 // GitHub Pages serves the site under zarr.dev/zeps/. Read the Docs serves the
 // pull request previews under a path of its own, and without clean URLs.
 const rtdUrl = process.env.READTHEDOCS_CANONICAL_URL
 const base = rtdUrl ? new URL(rtdUrl).pathname : '/zeps/'
 
-const shared = zarrConfig({
-  // Not one of the theme's SITES yet, so its links to zarr.dev come out
-  // absolute, as needed, and the URLs of this site are filled in below.
-  site: 'zeps' as 'zarr.dev',
-  title: 'Zarr Enhancement Proposals',
-  description: 'Zarr Enhancement Proposals (ZEPs): the community feedback process for changes to the Zarr specification.',
-  repo: 'zarr-developers/zeps',
-})
-shared.head = shared.head!.map((tag): HeadConfig =>
-  tag[1].property === 'og:url' ? ['meta', { property: 'og:url', content: url }] : tag)
-for (const menu of shared.themeConfig!.nav!) {
-  if (!('items' in menu)) continue
-  for (const item of menu.items) {
-    if (!('link' in item) || item.link !== url) continue
-    // Highlight the entry of this site on all of its pages.
-    Object.assign(item, { link: '/', activeMatch: '^/' })
-    menu.activeMatch = '^/'
-  }
-}
-
 export default defineConfig({
-  extends: shared,
+  extends: zarrConfig({
+    site: 'zeps',
+    title: 'Zarr Enhancement Proposals',
+    description: 'Zarr Enhancement Proposals (ZEPs): the community feedback process for changes to the Zarr specification.',
+    repo: 'zarr-developers/zeps',
+  }),
   base,
   cleanUrls: !rtdUrl,
-  sitemap: { hostname: url },
   srcExclude: ['README.md'],
   markdown: {
     // Same heading anchors as on GitHub and the former Jekyll site, so that
