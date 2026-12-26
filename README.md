@@ -17,31 +17,42 @@ has gone into Zarr.
 ZEPs should be submitted as a draft ZEP in the [draft folder](https://github.com/zarr-developers/zeps/tree/main/draft)
 of this (*zeps*) repository via [GitHub pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request).
 
-The PR should contain the narrative text of the ZEP with the name `zep-<n>.md`
+The PR should contain the narrative text of the ZEP with the name `ZEP<n>.md`
 where `<n>` is an appropriately assigned four-digit number. The draft ZEP must
 use the [ZEP X - Template and Instructions](https://zarr.dev/zeps/template/template.html)
 file.
 
 To read more on `Submitting a ZEP`, please refer [here](https://zarr.dev/zeps/active/ZEP0000.html#submitting-a-zep).
 
-## Contributing to ZEPs
+The front matter of a ZEP needs a `description`. When a ZEP moves to another
+status folder, add its previous path, so that existing links keep working:
 
-The ZEPs in this repo are published automatically on the web @
-https://zarr.dev/zeps/. If you wish to contribute to the website, please build
-the website locally on your machine. Building this website requires [Jekyll](http://jekyllrb.com/).
-Refer to [this](https://jekyllrb.com/docs/) to install Jekyll.
+```yaml
+---
+description: One sentence about what this ZEP proposes.
+redirect_from: /draft/ZEP0001
+---
+```
 
-Steps to contribute:
+## Contributing to the website
 
-1. Fork this repo
-2. cd into the forked repo
-3. Type `bundle exec jekyll serve --incremental`
-  or `docker run -p 4000:4000 -v $(pwd):/site bretfisher/jekyll-serve`
-4. Open a browser and go to http://localhost:4000/zeps/ to see the
-   website
-5. Make desired changes, save them and refresh http://localhost:4000/zeps/ to see
-   the changes
+The ZEPs in this repo are published automatically at https://zarr.dev/zeps/ with
+[VitePress](https://vitepress.dev/). The sidebar and the lists of ZEPs and
+meeting notes are built from the files in the repo, so adding a ZEP needs no
+website changes.
 
-Once done, push your changes to your fork and open a
-[GitHub pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request).
+Building the website locally requires Node.js 20+:
 
+```bash
+npm ci
+npm run docs:dev      # dev server at http://localhost:5173/zeps/
+npm run docs:build    # production build into .vitepress/dist/
+npm run docs:preview  # preview the production build
+```
+
+`.github/workflows/website.yml` builds the site on every pull request and
+deploys it to GitHub Pages on every push to `main`.
+
+The top nav, head tags, social links and brand colors come from
+[@zarr-developers/vitepress-theme](https://github.com/zarr-developers/vitepress-theme),
+which zarr.dev and extensions.zarr.dev use too. Change them there, not here.

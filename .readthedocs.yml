@@ -1,20 +1,18 @@
-# .readthedocs.yml
-# Read the Docs configuration file
-# See https://docs.readthedocs.io/en/stable/config-file/v2.html for details
+# Read the Docs builds the pull request previews. The site itself is deployed
+# by .github/workflows/website.yml.
+# See https://docs.readthedocs.com/platform/stable/build-customization.html
 
-# Required
 version: 2
 
-# Set the version of Python and other tools you might need
 build:
-  os: ubuntu-22.04
-
+  os: ubuntu-lts-latest
   tools:
-    ruby: "3.3"
-
-  commands:
-    - bundle install
-    - >
-      JEKYLL_ENV=production bundle exec jekyll build --destination
-      _readthedocs/html --baseurl $(echo -n "$READTHEDOCS_CANONICAL_URL" | cut
-      -d '/' -f 4-)
+    nodejs: "24"
+  jobs:
+    install:
+      - npm ci
+    build:
+      html:
+        - npm run docs:build
+        - mkdir -p $READTHEDOCS_OUTPUT/
+        - mv .vitepress/dist $READTHEDOCS_OUTPUT/html

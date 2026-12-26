@@ -1,10 +1,4 @@
----
-layout: default
-title: join the community
-permalink: /join-community/
----
-
-## Join the Zarr Community
+# Join the Zarr Community
 
 Most discussions and chats related to Zarr and its [implementations](https://github.com/zarr-developers/zarr_implementations) take place on Gitter and GitHub. If you are looking to:
 

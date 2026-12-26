@@ -1,9 +1,6 @@
 ---
-layout: default
-title: ZEP0000
 description: Template and instructions for proposing a new ZEP
-parent: template
-nav_order: 1
+redirect_from: /template/ # only for this page, remove it from your ZEP
 ---
 
 # ZEP — Template and Instructions
