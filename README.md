@@ -14,7 +14,13 @@ has gone into Zarr.
 
 ## Proposing a new ZEP
 
-ZEPs should be submitted as a draft ZEP in the [draft folder](https://github.com/zarr-developers/zeps/tree/main/draft)
+**Specification ZEPs**, which propose changes to the Zarr specification, live in
+the [`zeps/` folder of zarr-specs](https://github.com/zarr-developers/zarr-specs/tree/main/zeps)
+and are proposed in a single pull request there, together with the specification
+changes. Its README describes the workflow. They are published on this website
+all the same.
+
+**Process ZEPs** are submitted as a draft ZEP in the [draft folder](https://github.com/zarr-developers/zeps/tree/main/draft)
 of this (*zeps*) repository via [GitHub pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request).
 
 The PR should contain the narrative text of the ZEP with the name `ZEP<n>.md`
@@ -41,17 +47,25 @@ The ZEPs in this repo are published automatically at https://zarr.dev/zeps/ with
 meeting notes are built from the files in the repo, so adding a ZEP needs no
 website changes.
 
-Building the website locally requires Node.js 20+:
+The specification ZEPs are taken from a checkout of
+[zarr-specs](https://github.com/zarr-developers/zarr-specs) in `_zarr-specs/`
+(ignored by git) and published under the status folder their `Status:` header
+names, e.g. `/accepted/ZEP0002`. A ZEP number must not be used in both
+repositories.
+
+Building the website locally requires Node.js 20.11+:
 
 ```bash
 npm ci
+npm run specs:fetch   # check out zarr-specs into _zarr-specs/ (again to update)
 npm run docs:dev      # dev server at http://localhost:5173/zeps/
 npm run docs:build    # production build into .vitepress/dist/
 npm run docs:preview  # preview the production build
 ```
 
 `.github/workflows/website.yml` builds the site on every pull request and
-deploys it to GitHub Pages on every push to `main`.
+deploys it to GitHub Pages on every push to `main`, when a specification ZEP
+changes on `main` of zarr-specs, and daily.
 
 The top nav, head tags, social links and brand colors come from
 [@zarr-developers/vitepress-theme](https://github.com/zarr-developers/vitepress-theme),

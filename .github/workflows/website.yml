@@ -2,13 +2,25 @@ name: Website
 
 # Builds the website on every PR, so markdown that breaks the site is caught
 # before merge, and deploys it to GitHub Pages on every push to main.
+#
+# The specification ZEPs come from the zeps/ folder of zarr-developers/zarr-specs.
+# zarr-specs triggers a rebuild when one of them changes on its main branch
+# (repository_dispatch), and a daily rebuild catches anything that slipped through.
 
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  repository_dispatch:
+    types: [zarr-specs-zeps]
+  schedule:
+    - cron: '17 4 * * *'
   workflow_dispatch:
+    inputs:
+      zarr-specs-ref:
+        description: Branch, tag or commit of zarr-specs to take the specification ZEPs from
+        default: main
 
 permissions:
   contents: read
@@ -26,13 +38,21 @@ jobs:
           # lastUpdated on each page comes from git history.
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: zarr-developers/zarr-specs
+          ref: ${{ inputs.zarr-specs-ref || 'main' }}
+          path: _zarr-specs
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run docs:build
-      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+      # Only main, with the specification ZEPs from main of zarr-specs, is published.
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && (inputs.zarr-specs-ref || 'main') == 'main'
         uses: actions/upload-pages-artifact@v5
         with:
           path: .vitepress/dist

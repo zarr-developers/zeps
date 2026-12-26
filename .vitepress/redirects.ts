@@ -24,13 +24,17 @@ const html = (to: string) => `<!doctype html>
 </html>
 `
 
-export async function writeRedirects({ outDir, site }: SiteConfig) {
-  const pages = await createContentLoader('**/*.md').load()
-  for (const { url, frontmatter } of pages) {
+export async function writeRedirects({ outDir, srcDir, site, pages, rewrites, cleanUrls }: SiteConfig) {
+  // The content loader reads the front matter, but neither honors srcExclude
+  // nor the rewrites in config.mts, so go through the site's pages instead.
+  const loader = createContentLoader('**/*.md')
+  for (const page of pages) {
+    const [{ frontmatter }] = await loader.load([path.join(srcDir, page)])
+    const url = '/' + (rewrites.map[page] ?? page).replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, cleanUrls ? '' : '.html')
     for (const from of [frontmatter.redirect_from ?? []].flat() as string[]) {
       // Like VitePress's own pages: /a/ → a/index.html, /a/b or /a/b.html → a/b.html.
       const file = path.join(outDir, from.endsWith('/') ? `${from}index.html` : `${from.replace(/\.html$/, '')}.html`)
-      if (existsSync(file)) throw new Error(`redirect_from ${from} in ${url} collides with an existing page`)
+      if (existsSync(file)) throw new Error(`redirect_from ${from} in ${page} collides with an existing page`)
       await mkdir(path.dirname(file), { recursive: true })
       await writeFile(file, html(site.base.replace(/\/$/, '') + url))
     }
